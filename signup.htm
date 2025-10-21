@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title> Sign-Up Page</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			background-color: #f2f2f2;
+
+		}
+		.container {
+			  width: 500px;
+            height: 550px;
+	   padding: 16px;
+			background-color: #fff;
+			margin: 0 auto;
+			margin-top: 100px;
+			box-shadow: 0 4px 60px rgba(59, 58, 58, 0.751);
+            border-radius: 20px;
+		}
+		.container h2 {
+			text-align: center;
+			margin-bottom: 20px;
+		}
+		.container label {
+			display: block;
+
+		}
+		.container input[type=text], .container input[type=email], .container input[type=password] {
+			width: 95%;
+			padding: 8px;
+			margin-bottom: 10px;
+		}
+		.container input[type=radio] {
+			margin-bottom: 10px;
+		}
+		.container button {
+			width: 100%;
+			padding: 9px;
+			background-color: #2607a1;
+			color: #fff;
+			border: none;
+			border-radius: 20px;
+			cursor: pointer;
+            margin-top:5px;
+		}
+        .b1{
+            background-color: rgb(0, 255, 191);
+            border-radius: 20px;
+            color: #f2f2f2;
+            width: 100%;
+			padding: 9px;
+			
+			color: #fff;
+			border: none;
+			border-radius: 20px;
+			cursor: pointer;
+            margin-top:5px;
+        }
+		.container button:hover {
+			background-color: #c4cac5;
+            color: black;
+            transition: all 0.5s ease-in-out;
+		}
+        .b1:hover {
+			background-color: #c4cac5;
+            color: black;
+            transition: all 0.5s ease-in-out;
+		}
+	</style>
+</head> 
+<body>
+	<div class="container">
+		<h2>Sign-Up</h2>
+		<form action="/signup" method="post" onsubmit="return validateForm()">
+			<label for="name">Name:</label>
+			<input type="text" id="name" name="name" required><br>
+
+			<label for="email">Email:</label>
+			<input type="email" id="email" name="email" required><br>
+
+			<label for="password">Password:</label>
+			<input type="password" id="password" name="password" required><br>
+
+			<label for="confirm-password">Confirm Password:</label>
+			<input type="password" id="confirm-password" name="cnfpswd" required><br>
+
+			<button type="submit">Submit</button><br>
+           
+            <a href="/"><input type="button" class="b1" name="" value="Sign In"> </a>
+          
+		</form>
+	</div>
+	<script>
+		function validateForm() {
+			var password = document.getElementById("password").value;
+			var confirmPassword = document.getElementById("confirm-password").value;
+
+			if(password != confirmPassword) {
+				alert("Passwords do not match.");
+					
+			}
+		}
+	</script>
+</body>
+</html>
